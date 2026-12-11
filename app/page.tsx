@@ -54,7 +54,7 @@ export default function Page() {
         subtitle={agent.description}
         toolbar={toolbar}
         welcome={agent.welcome}
-        placeholder="Ask a question about the store"
+        placeholder={agent.id === "flight-booking" ? "Ask about flights" : "Ask a question about the store"}
         presets={isWoo ? WOO_PRESETS : []}
       />
     );

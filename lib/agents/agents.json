@@ -133,5 +133,27 @@
         "model": "qwen3.8-4b-q4",
         "welcome": "Hi, I'm the Eve Local LLM DB Analyst. Ask me about the tables, for example: How many rows are in the orders table?",
         "description": "Local database analyst. Answers questions with a read-only SQL tool and the local AI."
+    },
+    {
+        "id": "eve-local-woo-analyst",
+        "name": "Eve Local Woo Analyst",
+        "type": "agent",
+        "status": "ready",
+        "transport": "eve-template",
+        "url": "http://127.0.0.1:55063",
+        "model": "qwen/qwen3.6-flash",
+        "welcome": "Hi, I'm the Eve Woo Analyst. Ask me about orders, for example: Show the top 10 orders this month.",
+        "description": "Woo store analyst. Reads orders and sales reports through the Woo MCP server, using Eve."
+    },
+    {
+        "id": "flight-booking",
+        "name": "Eve Flight Booking",
+        "type": "agent",
+        "status": "ready",
+        "transport": "eve-template",
+        "url": "https://01jiwjal4vozlsdlsglruxyv.72.60.234.126.sslip.io",
+        "model": "qwen/qwen3.6-flash",
+        "welcome": "Hi, I'm the Eve flight booking agent. Ask me to find flights, for example: Find flights from SFO to LAX on 2026-12-20.",
+        "description": "Eve flight booking agent. Searches flights and books with your approval."
     }
 ]
