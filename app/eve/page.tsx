@@ -19,7 +19,7 @@ export default function EvePage() {
       <div className="mb-4 space-y-4">
         {messages.map((m) => (
           <div key={m.id}>
-            <p className="text-xs uppercase text-zinc-500">{m.role}</p>
+            <p className="text-xs uppercase text-muted-foreground">{m.role}</p>
             {m.parts.map((part, i) => {
               if (part.type === "text") {
                 return (
@@ -57,7 +57,7 @@ export default function EvePage() {
           placeholder="Run the daily review for 2026-06-29."
           disabled={busy}
         />
-        <button className="rounded bg-black px-4 py-2 text-white disabled:opacity-40" disabled={busy}>
+        <button className="rounded bg-primary px-4 py-2 text-primary-foreground disabled:opacity-40" disabled={busy}>
           Send
         </button>
       </form>

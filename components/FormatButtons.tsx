@@ -34,7 +34,7 @@ export default function FormatButtons({
           type="button"
           onClick={() => onSelect(f.id)}
           disabled={busy}
-          className="rounded-md border border-zinc-300 bg-white px-3 py-1 text-xs font-medium text-zinc-700 transition hover:border-indigo-400 hover:text-indigo-600 disabled:opacity-40 dark:border-zinc-600 dark:bg-zinc-900 dark:text-zinc-200"
+          className="rounded-md border border-input bg-card px-3 py-1 text-xs font-medium text-foreground transition hover:border-primary hover:text-primary disabled:opacity-40"
         >
           {f.label}
         </button>

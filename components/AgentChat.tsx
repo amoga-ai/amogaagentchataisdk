@@ -25,7 +25,7 @@ function SuggestionRow({ items, disabled, onPick }: { items: string[]; disabled:
     return (
         <div className="flex flex-wrap gap-2">
             {items.map((text) => (
-                <button key={text} type="button" disabled={disabled} onClick={() => onPick(text)} className="rounded-full border border-zinc-300 bg-white px-3 py-1.5 text-sm hover:border-zinc-500 disabled:opacity-50">
+                <button key={text} type="button" disabled={disabled} onClick={() => onPick(text)} className="rounded-full border border-input bg-card px-3 py-1.5 text-sm hover:border-primary/50 disabled:opacity-50">
                     {text}
                 </button>
             ))}
@@ -155,7 +155,7 @@ export default function AgentChat({
                     ))}
                 </div>
             ))}
-            {busy && <p className="text-xs text-zinc-500">Working…</p>}
+            {busy && <p className="text-xs text-muted-foreground">Working…</p>}
             {error && <p className="text-xs text-red-600">Something went wrong. Please try again.</p>}
         </ChatShell>
     );

@@ -13,7 +13,7 @@ const gridCols: Record<number, string> = {
 export const { registry } = defineRegistry(catalog, {
   components: {
     Card: ({ props, children }) => (
-      <section className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+      <section className="rounded-2xl border border-border bg-card p-6 shadow-sm">
         <h3 className="text-lg font-semibold tracking-tight">{props.title}</h3>
         <div className="mt-5 flex flex-col gap-6">{children}</div>
       </section>
@@ -24,27 +24,27 @@ export const { registry } = defineRegistry(catalog, {
       </div>
     ),
     Text: ({ props }) => (
-      <p className="text-sm text-zinc-500 dark:text-zinc-400">{props.content}</p>
+      <p className="text-sm text-muted-foreground">{props.content}</p>
     ),
     Button: ({ props, emit }) => (
       <button
         data-action-id={props.actionId}
         onClick={() => emit("press")}
-        className="rounded-full border border-zinc-300 px-4 py-2 text-sm hover:border-zinc-500 dark:border-zinc-700"
+        className="rounded-full border border-input px-4 py-2 text-sm hover:border-primary/50"
       >
         {props.label}
       </button>
     ),
     MetricCard: ({ props }) => (
-      <div className="flex h-full min-h-[140px] flex-col justify-between rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
-        <p className="text-base font-semibold text-zinc-900 dark:text-zinc-100">{props.label}</p>
-        <p className="mt-4 text-4xl font-semibold tabular-nums text-zinc-900 dark:text-zinc-100">{props.value}</p>
+      <div className="flex h-full min-h-[140px] flex-col justify-between rounded-2xl border border-border bg-card p-6 shadow-sm">
+        <p className="text-base font-semibold text-foreground">{props.label}</p>
+        <p className="mt-4 text-4xl font-semibold tabular-nums text-foreground">{props.value}</p>
       </div>
     ),
     Table: ({ props }) => (
       <div className="space-y-3">
         {props.title && <h4 className="text-sm font-semibold">{props.title}</h4>}
-        <div className="rounded-xl border border-zinc-200 dark:border-zinc-800">
+        <div className="rounded-xl border border-border">
           <Table>
             <TableHeader>
               <TableRow>
@@ -83,7 +83,7 @@ export const { registry } = defineRegistry(catalog, {
                     style={{ height: `${(props.values[i] / max) * 100}%`, background: palette[i % palette.length] }}
                   />
                 </div>
-                <span className="min-h-8 w-full text-center text-xs leading-tight text-zinc-600 dark:text-zinc-400">{label}</span>
+                <span className="min-h-8 w-full text-center text-xs leading-tight text-muted-foreground">{label}</span>
               </div>
             ))}
           </div>
@@ -128,7 +128,7 @@ export const { registry } = defineRegistry(catalog, {
                     className="h-2.5 w-2.5 rounded-full"
                     style={{ background: colors[i % colors.length] }}
                   />
-                  <span className="capitalize text-zinc-600 dark:text-zinc-400">{label}</span>
+                  <span className="capitalize text-muted-foreground">{label}</span>
                   <span className="ml-auto font-medium tabular-nums">{props.values[i]}</span>
                 </li>
               ))}
@@ -146,7 +146,7 @@ export const { registry } = defineRegistry(catalog, {
         return (
           <div>
             {title}
-            <p className="text-sm text-zinc-500">No data to chart.</p>
+            <p className="text-sm text-muted-foreground">No data to chart.</p>
           </div>
         );
       }
@@ -222,14 +222,14 @@ export const { registry } = defineRegistry(catalog, {
     StoryCard: ({ props }) => {
       const paragraphs = props.text.split(/\n+/).filter((line) => line.trim());
       return (
-        <section className="overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+        <section className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
           <div className="h-1.5 bg-gradient-to-r from-indigo-500 via-violet-500 to-fuchsia-500" />
           <div className="p-6">
-            <p className="text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+            <p className="text-xs font-semibold uppercase tracking-wider text-primary">
               AI summary
             </p>
             <h4 className="mt-1 text-xl font-semibold tracking-tight">{props.title}</h4>
-            <div className="mt-4 space-y-4 text-[15px] leading-7 text-zinc-700 dark:text-zinc-300">
+            <div className="mt-4 space-y-4 text-[15px] leading-7 text-foreground">
               {paragraphs.map((line, i) => (
                 <p key={i}>{line}</p>
               ))}

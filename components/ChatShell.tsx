@@ -19,18 +19,18 @@ export default function ChatShell({
   children: ReactNode;
 }) {
   return (
-    <div className="flex h-screen flex-col bg-white text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
-      <header className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-zinc-200 bg-white px-4 py-3 dark:border-zinc-800 dark:bg-zinc-950">
+    <div className="flex h-screen flex-col bg-card text-foreground">
+      <header className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-border bg-card px-4 py-3">
         <div className="min-w-0">
           <h1 className="truncate text-base font-semibold">{title}</h1>
-          {subtitle && <p className="truncate text-xs text-zinc-500">{subtitle}</p>}
+          {subtitle && <p className="truncate text-xs text-muted-foreground">{subtitle}</p>}
         </div>
         <div className="flex items-center gap-3">{topBar}</div>
       </header>
       <main className="flex-1 overflow-y-auto">
         <div className="mx-auto flex max-w-3xl flex-col gap-4 px-4 py-6">{children}</div>
       </main>
-      <footer className="border-t border-zinc-200 bg-white px-4 py-3 dark:border-zinc-800 dark:bg-zinc-950">
+      <footer className="border-t border-border bg-card px-4 py-3">
         <div className="mx-auto max-w-3xl">{footer}</div>
       </footer>
     </div>
@@ -46,8 +46,8 @@ export function Bubble({ role, children }: { role: "user" | "assistant"; childre
     <div className="flex justify-start">
       <div
         className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${mine
-            ? "whitespace-pre-wrap bg-zinc-900 text-white"
-            : "bg-zinc-100 text-zinc-900 dark:bg-zinc-800 dark:text-zinc-100 [&_table]:my-2 [&_td]:border [&_td]:px-2 [&_td]:py-1 [&_th]:border [&_th]:px-2 [&_th]:py-1 [&_p]:my-2"
+            ? "whitespace-pre-wrap bg-primary text-primary-foreground"
+            : "bg-muted text-foreground [&_table]:my-2 [&_td]:border [&_td]:px-2 [&_td]:py-1 [&_th]:border [&_th]:px-2 [&_th]:py-1 [&_p]:my-2"
           }`}
       >
         {markdown ? <ReactMarkdown remarkPlugins={[remarkGfm]}>{children}</ReactMarkdown> : children}
@@ -79,19 +79,19 @@ export function ChatInput({
       {chips}
       <form
         onSubmit={onSubmit}
-        className="flex items-center gap-2 rounded-2xl border border-zinc-300 bg-white p-1.5 shadow-sm focus-within:border-indigo-500 focus-within:ring-2 focus-within:ring-indigo-500/20 dark:border-zinc-700 dark:bg-zinc-900"
+        className="flex items-center gap-2 rounded-2xl border border-input bg-card p-1.5 shadow-sm focus-within:border-primary focus-within:ring-2 focus-within:ring-ring/20"
       >
         <input
           value={value}
           onChange={(e) => onChange(e.target.value)}
           disabled={disabled}
           placeholder={placeholder}
-          className="flex-1 bg-transparent px-3 py-2 text-sm text-zinc-900 outline-none placeholder:text-zinc-400 disabled:cursor-not-allowed dark:text-zinc-100"
+          className="flex-1 bg-transparent px-3 py-2 text-sm text-foreground outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed"
         />
         <button
           type="submit"
           disabled={disabled || !value.trim()}
-          className="rounded-xl bg-zinc-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-zinc-700 disabled:bg-zinc-200 disabled:text-zinc-500 dark:disabled:bg-zinc-800 dark:disabled:text-zinc-500"
+          className="rounded-xl bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition hover:bg-primary/90 disabled:bg-secondary disabled:text-muted-foreground"
         >
           Send
         </button>

@@ -139,7 +139,7 @@ export default function WorkflowChat({ toolbar, flow }: { toolbar: ReactNode; fl
                                     type="button"
                                     onClick={() => askQuickQuestion(q.actionId, q.label)}
                                     disabled={busy || quickBusy}
-                                    className="rounded-full border border-zinc-300 px-3 py-1 text-xs text-zinc-700 transition hover:border-indigo-400 hover:text-indigo-600 disabled:opacity-40 dark:border-zinc-700 dark:text-zinc-300"
+                                    className="rounded-full border border-input px-3 py-1 text-xs text-foreground transition hover:border-primary hover:text-primary disabled:opacity-40"
                                 >
                                     {q.label}
                                 </button>
@@ -178,7 +178,7 @@ export default function WorkflowChat({ toolbar, flow }: { toolbar: ReactNode; fl
                             <button
                                 key={option.value}
                                 onClick={() => send(option.label, option.value, option.loading)}
-                                className="rounded-full border border-indigo-300 bg-white px-4 py-2 text-sm font-medium text-indigo-700 transition hover:bg-indigo-50 dark:border-indigo-700 dark:bg-zinc-900 dark:text-indigo-300"
+                                className="rounded-full border border-primary bg-card px-4 py-2 text-sm font-medium text-primary transition hover:bg-accent"
                             >
                                 {option.label}
                             </button>
@@ -187,7 +187,7 @@ export default function WorkflowChat({ toolbar, flow }: { toolbar: ReactNode; fl
                 </>
             )}
 
-            {busy && <p className="text-xs text-zinc-500">{loadingText ?? "Working…"}</p>}
+            {busy && <p className="text-xs text-muted-foreground">{loadingText ?? "Working…"}</p>}
             {error && <p className="text-xs text-red-600">Something went wrong. Please try again.</p>}
             <div ref={bottomRef} />
         </ChatShell>

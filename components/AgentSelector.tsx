@@ -15,13 +15,13 @@ export type Agent = { id: string; name: string; type: string; status: "ready" | 
 }) {
   return (
     <div className="flex shrink-0 items-center gap-2">
-      <span className="text-xs font-medium text-zinc-500">Agent</span>
+      <span className="text-xs font-medium text-muted-foreground">Agent</span>
       <div className="relative">
         <select
           value={value}
           onChange={(e) => onChange(e.target.value)}
           disabled={disabled}
-          className="h-9 appearance-none rounded-lg border border-zinc-300 bg-white pl-3 pr-9 text-sm font-medium text-zinc-900 shadow-sm transition hover:border-zinc-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 disabled:opacity-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+          className="h-9 appearance-none rounded-lg border border-input bg-card pl-3 pr-9 text-sm font-medium text-foreground shadow-sm transition hover:border-primary/50 focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/20 disabled:opacity-50"
         >
           {(agents as Agent[]).map((a) => (
             <option key={a.id} value={a.id}>
@@ -33,7 +33,7 @@ export type Agent = { id: string; name: string; type: string; status: "ready" | 
           aria-hidden="true"
           viewBox="0 0 20 20"
           fill="currentColor"
-          className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500"
+          className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
         >
           <path
             fillRule="evenodd"

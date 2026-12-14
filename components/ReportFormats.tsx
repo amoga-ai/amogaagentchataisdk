@@ -59,7 +59,7 @@ export default function ReportFormats({ spec }: { spec: any }) {
   return (
     <div className="flex flex-col gap-2">
       <FormatButtons busy={busy !== null} onSelect={create} />
-      {busy && <p className="text-xs text-zinc-500">Creating the {LABELS[busy]} file…</p>}
+      {busy && <p className="text-xs text-muted-foreground">Creating the {LABELS[busy]} file…</p>}
       {error && <p className="text-xs text-red-600">{error}</p>}
     </div>
   );

@@ -103,39 +103,39 @@ export default function ExportPanel({
 
     return (
         <div
-            className="fixed inset-0 z-50 flex flex-col border-l border-zinc-300 bg-white md:relative md:inset-auto md:z-auto md:h-screen dark:border-zinc-700 dark:bg-zinc-950"
+            className="fixed inset-0 z-50 flex flex-col border-l border-input bg-card md:relative md:inset-auto md:z-auto md:h-screen"
             style={typeof window !== "undefined" && window.innerWidth >= 768 ? { width } : undefined}>
             <div
                 role="separator"
                 aria-orientation="vertical"
                 aria-label="Resize panel"
                 onPointerDown={startResize}
-                className="absolute inset-y-0 -left-1 z-10 hidden w-2 cursor-col-resize hover:bg-zinc-400/40 md:block"
+                className="absolute inset-y-0 -left-1 z-10 hidden w-2 cursor-col-resize hover:bg-muted md:block"
             />
-            <div className="flex items-center justify-between border-b border-zinc-200 p-4 dark:border-zinc-800">
+            <div className="flex items-center justify-between border-b border-border p-4">
                 <div className="min-w-0">
-                    <h3 className="truncate text-sm font-semibold text-zinc-900 dark:text-zinc-100">{title}</h3>
-                    <p className="text-xs text-zinc-500 dark:text-zinc-400">Report</p>
+                    <h3 className="truncate text-sm font-semibold text-foreground">{title}</h3>
+                    <p className="text-xs text-muted-foreground">Report</p>
                 </div>
                 <button
                     type="button"
                     onClick={onClose}
                     aria-label="Close"
-                    className="rounded-md px-2 py-1 text-sm text-zinc-600 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                    className="rounded-md px-2 py-1 text-sm text-muted-foreground hover:bg-muted"
                 >
                     ✕
                 </button>
             </div>
 
-            <div className="flex flex-wrap gap-1 border-b border-zinc-200 p-2 dark:border-zinc-800">
+            <div className="flex flex-wrap gap-1 border-b border-border p-2">
                 {FORMATS.map((f) => (
                     <button
                         key={f.id}
                         type="button"
                         onClick={() => setFormat(f.id)}
                         className={`rounded-md px-3 py-1 text-sm ${format === f.id
-                            ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900"
-                            : "text-zinc-600 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                            ? "bg-primary text-primary-foreground"
+                            : "text-muted-foreground hover:bg-muted"
                             }`}
                     >
                         {f.label}
@@ -146,29 +146,29 @@ export default function ExportPanel({
             <div className="min-h-0 flex-1 p-4">
                 {view.error && <p className="text-sm text-red-600">{view.error}</p>}
                 {!view.error && !view.html && !view.url && (
-                    <p className="text-sm text-zinc-500">Building the {label} file…</p>
+                    <p className="text-sm text-muted-foreground">Building the {label} file…</p>
                 )}
                 {view.url && format === "pdf" && (
-                    <iframe src={view.url} title="PDF preview" className="h-full w-full rounded-md border border-zinc-200" />
+                    <iframe src={view.url} title="PDF preview" className="h-full w-full rounded-md border border-border" />
                 )}
                 {view.url && format === "csv" && (
-                    <pre className="whitespace-pre-wrap text-xs text-zinc-800 dark:text-zinc-200">{view.text}</pre>
+                    <pre className="whitespace-pre-wrap text-xs text-foreground">{view.text}</pre>
                 )}
                 {view.html && (
                     <iframe
                         srcDoc={view.html}
                         sandbox="allow-scripts"
                         title={`${label} preview`}
-                        className="h-full w-full rounded-md border border-zinc-200 bg-white"
+                        className="h-full w-full rounded-md border border-border bg-card"
                     />
                 )}
             </div>
 
-            <div className="flex justify-end border-t border-zinc-200 p-3 dark:border-zinc-800">
+            <div className="flex justify-end border-t border-border p-3">
                 <button
                     type="button"
                     onClick={saveFile}
-                    className="rounded-md border border-zinc-300 bg-white px-3 py-1.5 text-sm font-medium text-zinc-700 hover:bg-zinc-50 dark:border-zinc-600 dark:bg-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-700"
+                    className="rounded-md border border-input bg-card px-3 py-1.5 text-sm font-medium text-foreground hover:bg-muted"
                 >
                     Download {label}
                 </button>

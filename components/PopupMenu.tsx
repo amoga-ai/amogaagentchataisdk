@@ -39,15 +39,15 @@ export default function PopupMenu({
         disabled={disabled}
         aria-haspopup="listbox"
         aria-expanded={open}
-        className="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs transition hover:bg-zinc-100 disabled:opacity-40 dark:hover:bg-zinc-800"
+        className="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs transition hover:bg-muted disabled:opacity-40"
       >
-        <span className="text-zinc-500">{prefix}:</span>
-        <span className="font-medium text-zinc-800 dark:text-zinc-200">{current}</span>
+        <span className="text-muted-foreground">{prefix}:</span>
+        <span className="font-medium text-foreground">{current}</span>
         <svg
           aria-hidden="true"
           viewBox="0 0 20 20"
           fill="currentColor"
-          className={`h-3.5 w-3.5 text-zinc-500 transition ${open ? "rotate-180" : ""}`}
+          className={`h-3.5 w-3.5 text-muted-foreground transition ${open ? "rotate-180" : ""}`}
         >
           <path
             fillRule="evenodd"
@@ -60,7 +60,7 @@ export default function PopupMenu({
       {open && (
         <div
           role="listbox"
-          className="absolute bottom-full left-0 z-20 mb-2 min-w-[14rem] overflow-hidden rounded-xl border border-zinc-200 bg-white p-1 shadow-lg dark:border-zinc-800 dark:bg-zinc-900"
+          className="absolute bottom-full left-0 z-20 mb-2 min-w-[14rem] overflow-hidden rounded-xl border border-border bg-card p-1 shadow-lg"
         >
           {options.map((o) => {
             const selected = o.value === value;
@@ -77,10 +77,10 @@ export default function PopupMenu({
                 }}
                 className={`flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2 text-left text-sm transition ${
                   o.disabled
-                    ? "cursor-not-allowed text-zinc-400 dark:text-zinc-600"
+                    ? "cursor-not-allowed text-muted-foreground"
                     : selected
-                      ? "bg-indigo-600 text-white"
-                      : "text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                      ? "bg-primary text-primary-foreground"
+                      : "text-foreground hover:bg-muted"
                 }`}
               >
                 <span className="truncate">{o.label}</span>

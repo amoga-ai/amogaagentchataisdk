@@ -8,7 +8,7 @@ import { registry } from "@/lib/json-render/registry";
 export function ReportBlock({ spec, text, suggestions }: { spec: any; text?: string; suggestions?: string[] }) {
   return (
     <div className="flex flex-col gap-3">
-      <div className="w-full max-w-2xl rounded-xl border border-zinc-200 bg-white p-4 shadow-sm">
+      <div className="w-full max-w-2xl rounded-xl border border-border bg-card p-4 shadow-sm">
         <JSONUIProvider registry={registry}>
           <Renderer spec={spec as any} registry={registry} />
         </JSONUIProvider>

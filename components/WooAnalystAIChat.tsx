@@ -12,7 +12,7 @@ import { toolPartSpec } from "@/lib/json-render/report-layout";
 
 type Props = { toolbar: ReactNode; title: string; subtitle?: string; api?: string; suggestApi?: string; model?: string };
 
-const iconButton = "flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-zinc-600 hover:bg-zinc-100";
+const iconButton = "flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-muted-foreground hover:bg-muted";
 const eyeIcon = (
   <svg width={18} height={18} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7-10z" />
@@ -23,10 +23,10 @@ const eyeIcon = (
 // A file card with an eye icon. Clicking the title or the eye opens the file in the right panel.
 function FileCard({ title, meta, onOpen }: { title: string; meta: string; onOpen: () => void }) {
   return (
-    <div className="flex w-full max-w-md items-center justify-between gap-3 rounded-xl border border-zinc-200 bg-white p-3 shadow-sm">
+    <div className="flex w-full max-w-md items-center justify-between gap-3 rounded-xl border border-border bg-card p-3 shadow-sm">
       <button type="button" onClick={onOpen} className="min-w-0 text-left">
-        <span className="block truncate text-sm font-medium text-zinc-900">{title}</span>
-        <span className="block text-xs text-zinc-500">{meta}</span>
+        <span className="block truncate text-sm font-medium text-foreground">{title}</span>
+        <span className="block text-xs text-muted-foreground">{meta}</span>
       </button>
       <button type="button" onClick={onOpen} aria-label="View" title="View" className={iconButton}>
         {eyeIcon}
@@ -46,7 +46,7 @@ function SuggestionButtons({ suggestions, disabled, onPick }: { suggestions: str
           type="button"
           disabled={disabled}
           onClick={() => onPick(q)}
-          className="rounded-full border border-zinc-300 bg-white px-3 py-1 text-sm hover:bg-zinc-50 disabled:opacity-50"
+          className="rounded-full border border-input bg-card px-3 py-1 text-sm hover:bg-muted disabled:opacity-50"
         >
           {q}
         </button>
@@ -171,7 +171,7 @@ export default function WooAnalystAIChat({ toolbar, title, subtitle, api = "/api
           </div>
         );
       })}
-      {busy && <p className="text-xs text-zinc-500">Working…</p>}
+      {busy && <p className="text-xs text-muted-foreground">Working…</p>}
       {error && <p className="text-xs text-red-600">Something went wrong. Please try again.</p>}
     </ChatShell>
   );

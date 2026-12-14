@@ -77,7 +77,7 @@ export function ArtifactProvider({ children }: { children: ReactNode }) {
                             />
                         ) : artifact.kind === "editor" ? (
                             // Editor panel for the report, with the same width as the others
-                            <aside key={panelKey} className="flex h-screen shrink-0 flex-col border-l border-zinc-200 bg-white" style={{ width }}>
+                            <aside key={panelKey} className="flex h-screen shrink-0 flex-col border-l border-border bg-card" style={{ width }}>
                                 <ReportEditorPanel title={artifact.title} spec={artifact.spec} text={artifact.text} suggestions={artifact.suggestions} nonce={artifact.nonce} onClose={() => setArtifact(null)} />
                             </aside>
                         ) : (
@@ -108,13 +108,13 @@ export function ReportCard({ spec, text, suggestions, exportable = false, editab
     if (!open) return null;
     const openReport = () => open({ title, spec, kind: exportable ? "export" : undefined });
     return (
-        <div className="group flex w-full items-center gap-3 rounded-xl border border-zinc-300 bg-white p-3 shadow-sm transition hover:border-zinc-400 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:hover:border-zinc-600 dark:hover:bg-zinc-800">
+        <div className="group flex w-full items-center gap-3 rounded-xl border border-input bg-card p-3 shadow-sm transition hover:border-primary/50 hover:bg-muted">
             <button
                 type="button"
                 onClick={openReport}
-                className="flex min-w-0 flex-1 items-center gap-3 rounded-lg text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                className="flex min-w-0 flex-1 items-center gap-3 rounded-lg text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-zinc-300 bg-zinc-50 text-zinc-700 dark:border-zinc-600 dark:bg-zinc-800 dark:text-zinc-200">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-input bg-muted text-foreground">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                         <rect x="3" y="3" width="18" height="18" rx="2" />
                         <path d="M3 9h18" />
@@ -123,8 +123,8 @@ export function ReportCard({ spec, text, suggestions, exportable = false, editab
                     </svg>
                 </span>
                 <span className="min-w-0">
-                    <span className="block truncate text-sm font-medium text-zinc-900 dark:text-zinc-100">{title}</span>
-                    <span className="block text-xs text-zinc-500 dark:text-zinc-400">
+                    <span className="block truncate text-sm font-medium text-foreground">{title}</span>
+                    <span className="block text-xs text-muted-foreground">
                         Report · {createdAt.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}
                     </span>
                 </span>
@@ -134,7 +134,7 @@ export function ReportCard({ spec, text, suggestions, exportable = false, editab
                 onClick={openReport}
                 aria-label="View report"
                 title="View report"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-transparent text-zinc-600 transition hover:border-zinc-300 hover:bg-white hover:text-zinc-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:text-zinc-400 dark:hover:border-zinc-600 dark:hover:bg-zinc-900 dark:hover:text-zinc-100"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-transparent text-muted-foreground transition hover:border-input hover:bg-card hover:text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />

@@ -170,7 +170,7 @@ export default function ArtifactPanel({
     }
 
     const iconButton =
-        "flex h-9 w-9 items-center justify-center rounded-md text-zinc-600 transition hover:bg-zinc-100 hover:text-zinc-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100 dark:focus-visible:ring-offset-zinc-950";
+        "flex h-9 w-9 items-center justify-center rounded-md text-muted-foreground transition hover:bg-muted hover:text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-950";
     const bodySpec = spec
         ? {
             ...spec,
@@ -185,7 +185,7 @@ export default function ArtifactPanel({
         <aside
             id="artifact-panel"
             style={{ ["--panel-w" as string]: `${width}px` }}
-            className="fixed inset-y-0 right-0 z-50 flex w-full max-w-[460px] flex-col border-l border-zinc-200 bg-white md:relative md:z-auto md:w-(--panel-w) md:max-w-none md:shrink-0 dark:border-zinc-800 dark:bg-zinc-950"
+            className="fixed inset-y-0 right-0 z-50 flex w-full max-w-[460px] flex-col border-l border-border bg-card md:relative md:z-auto md:w-(--panel-w) md:max-w-none md:shrink-0"
         >
             {/* Drag handle on the left edge (desktop only). Drag to resize the panel. */}
             <div
@@ -209,10 +209,10 @@ export default function ArtifactPanel({
                 }
             `}</style>
 
-            <header className="flex items-start justify-between gap-3 border-b border-zinc-200 px-5 py-4 dark:border-zinc-800">
+            <header className="flex items-start justify-between gap-3 border-b border-border px-5 py-4">
                 <div className="min-w-0">
-                    <h2 className="truncate text-base font-semibold text-zinc-900 dark:text-zinc-100">{title}</h2>
-                    <p className="text-xs text-zinc-500">{label ?? (html ? "Document" : "Report")}</p>
+                    <h2 className="truncate text-base font-semibold text-foreground">{title}</h2>
+                    <p className="text-xs text-muted-foreground">{label ?? (html ? "Document" : "Report")}</p>
                 </div>
                 <div className="flex shrink-0 items-center gap-1">
                     <button type="button" onClick={() => window.print()} aria-label="Save as PDF" title="Save as PDF" className={iconButton}>
@@ -238,7 +238,7 @@ export default function ArtifactPanel({
                         title={title}
                         sandbox="allow-scripts"
                         srcDoc={html}
-                        className="h-full w-full rounded-xl border border-zinc-200 bg-white"
+                        className="h-full w-full rounded-xl border border-border bg-card"
                     />
                 </div>
             ) : csv !== undefined && !spec ? (
@@ -251,15 +251,15 @@ export default function ArtifactPanel({
                 (
                     <div className="flex-1 overflow-y-auto p-5">
                         {/* Switch between the chart and the CSV table of the same report. */}
-                        <div className="mb-4 inline-flex rounded-lg border border-zinc-200 p-0.5 text-sm dark:border-zinc-800">
+                        <div className="mb-4 inline-flex rounded-lg border border-border p-0.5 text-sm">
                             {(["chart", "csv", "pdf"] as const).map((v) => (
                                 <button
                                     key={v}
                                     type="button"
                                     onClick={() => setView(v)}
                                     className={`rounded-md px-3 py-1 transition ${view === v
-                                        ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900"
-                                        : "text-zinc-600 dark:text-zinc-400"
+                                        ? "bg-primary text-primary-foreground"
+                                        : "text-muted-foreground"
                                         }`}
                                 >
                                     {v === "chart" ? "Chart" : v === "csv" ? "CSV" : "PDF"}
@@ -276,15 +276,15 @@ export default function ArtifactPanel({
                             </JSONUIProvider>
                         ) : view === "pdf" ? (
                             pdfUrl ? (
-                                <iframe title={`${title} PDF`} src={pdfUrl} className="h-[70vh] w-full rounded-xl border border-zinc-200" />
+                                <iframe title={`${title} PDF`} src={pdfUrl} className="h-[70vh] w-full rounded-xl border border-border" />
                             ) : (
-                                <p className="text-sm text-zinc-500">Building the PDF…</p>
+                                <p className="text-sm text-muted-foreground">Building the PDF…</p>
                             )
                         ) : null}
                     </div>
                 )}
 
-            <footer className="flex items-center justify-between border-t border-zinc-200 px-5 py-3 text-xs text-zinc-500 dark:border-zinc-800">
+            <footer className="flex items-center justify-between border-t border-border px-5 py-3 text-xs text-muted-foreground">
                 <span>Opened: {openedAt.toLocaleTimeString()}</span>
                 {spec && (
                     <button type="button" onClick={downloadReport} aria-label="Download CSV" title="Download CSV" className={iconButton}>

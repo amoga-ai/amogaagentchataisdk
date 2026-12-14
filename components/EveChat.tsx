@@ -42,7 +42,7 @@ export default function EveChat({ toolbar, welcome }: { toolbar: ReactNode; welc
                 type="button"
                 onClick={() => sendMessage({ text: "Run the daily review for 2026-06-29." })}
                 disabled={busy}
-                className="rounded-full border border-zinc-300 px-3 py-1 text-xs text-zinc-700 transition hover:border-indigo-400 hover:text-indigo-600 disabled:opacity-40 dark:border-zinc-700 dark:text-zinc-300"
+                className="rounded-full border border-input px-3 py-1 text-xs text-foreground transition hover:border-primary hover:text-primary disabled:opacity-40"
               >
                 Run the daily review for 2026-06-29
               </button>
@@ -78,7 +78,7 @@ export default function EveChat({ toolbar, welcome }: { toolbar: ReactNode; welc
         </div>
       ))}
 
-      {busy && <p className="text-xs text-zinc-500">Working…</p>}
+      {busy && <p className="text-xs text-muted-foreground">Working…</p>}
       <PresetBar setMessages={setMessages} />
       {error && <p className="text-xs text-red-600">Something went wrong. Please try again.</p>}
     </ChatShell>

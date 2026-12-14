@@ -19,7 +19,7 @@ type Entry =
   | { kind: "text"; role: "user" | "assistant"; text: string }
   | { kind: "orders"; title: string; orders: OrderRow[] };
 
-const buttonClass = "rounded-full border border-zinc-300 bg-white px-3 py-1 text-sm hover:bg-zinc-50 disabled:opacity-50";
+const buttonClass = "rounded-full border border-input bg-card px-3 py-1 text-sm hover:bg-muted disabled:opacity-50";
 
 type Props = { toolbar: ReactNode; title: string; subtitle?: string; welcome: string };
 
@@ -135,8 +135,8 @@ export default function WooEveButtonsChat({ toolbar, title, subtitle, welcome }:
           <ReportBlock key={i} spec={ordersSpec(e.title, e.orders)} suggestions={i === entries.length - 1 ? suggestions : []} />
         ),
       )}
-      {busy && <p className="text-xs text-zinc-500">Loading orders…</p>}
-      {suggesting && <p className="text-xs text-zinc-500">Finding follow-up questions…</p>}
+      {busy && <p className="text-xs text-muted-foreground">Loading orders…</p>}
+      {suggesting && <p className="text-xs text-muted-foreground">Finding follow-up questions…</p>}
       {suggestions.length > 0 && (
         <div className="flex flex-wrap gap-2">
           {suggestions.map((q) => (

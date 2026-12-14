@@ -60,24 +60,24 @@ export default function SavedFilePanel({
   }
 
   return (
-    <div className="relative flex h-screen flex-col border-l border-zinc-300 bg-white dark:border-zinc-700 dark:bg-zinc-950" style={{ width }}>
+    <div className="relative flex h-screen flex-col border-l border-input bg-card" style={{ width }}>
       <div
         role="separator"
         aria-orientation="vertical"
         aria-label="Resize panel"
         onPointerDown={startResize}
-        className="absolute inset-y-0 -left-1 z-10 hidden w-2 cursor-col-resize hover:bg-zinc-400/40 md:block"
+        className="absolute inset-y-0 -left-1 z-10 hidden w-2 cursor-col-resize hover:bg-muted md:block"
       />
-      <div className="flex items-center justify-between border-b border-zinc-200 p-4 dark:border-zinc-800">
+      <div className="flex items-center justify-between border-b border-border p-4">
         <div className="min-w-0">
-          <h3 className="truncate text-sm font-semibold text-zinc-900 dark:text-zinc-100">{fileName}</h3>
-          <p className="text-xs text-zinc-500 dark:text-zinc-400">{label} file</p>
+          <h3 className="truncate text-sm font-semibold text-foreground">{fileName}</h3>
+          <p className="text-xs text-muted-foreground">{label} file</p>
         </div>
         <button
           type="button"
           onClick={onClose}
           aria-label="Close"
-          className="rounded-md px-2 py-1 text-sm text-zinc-600 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800"
+          className="rounded-md px-2 py-1 text-sm text-muted-foreground hover:bg-muted"
         >
           ✕
         </button>
@@ -86,29 +86,29 @@ export default function SavedFilePanel({
       <div className="min-h-0 flex-1 p-4">
         {view.error && <p className="text-sm text-red-600">{view.error}</p>}
         {!view.error && ext !== "pdf" && !view.html && !view.text && (
-          <p className="text-sm text-zinc-500">Loading the {label} file…</p>
+          <p className="text-sm text-muted-foreground">Loading the {label} file…</p>
         )}
         {ext === "pdf" && (
-          <iframe src={`/api/documents/${id}?inline=1`} title="PDF preview" className="h-full w-full rounded-md border border-zinc-200" />
+          <iframe src={`/api/documents/${id}?inline=1`} title="PDF preview" className="h-full w-full rounded-md border border-border" />
         )}
         {view.text !== undefined && (
-          <pre className="whitespace-pre-wrap text-xs text-zinc-800 dark:text-zinc-200">{view.text}</pre>
+          <pre className="whitespace-pre-wrap text-xs text-foreground">{view.text}</pre>
         )}
         {view.html && (
           <iframe
             srcDoc={view.html}
             sandbox="allow-scripts"
             title={`${label} preview`}
-            className="h-full w-full rounded-md border border-zinc-200 bg-white"
+            className="h-full w-full rounded-md border border-border bg-card"
           />
         )}
       </div>
 
-      <div className="flex justify-end border-t border-zinc-200 p-3 dark:border-zinc-800">
+      <div className="flex justify-end border-t border-border p-3">
         <a
           href={`/api/documents/${id}`}
           download={fileName}
-          className="rounded-md border border-zinc-300 bg-white px-3 py-1.5 text-sm font-medium text-zinc-700 hover:bg-zinc-50 dark:border-zinc-600 dark:bg-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-700"
+          className="rounded-md border border-input bg-card px-3 py-1.5 text-sm font-medium text-foreground hover:bg-muted"
         >
           Download {label}
         </a>

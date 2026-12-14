@@ -32,12 +32,12 @@ function FilePreview({ file }: { file: SavedFile }) {
     return <iframe title={file.fileName} src={`/api/documents/${file.id}?inline=1`} className="h-full w-full" />;
   }
   if (html !== null) {
-    return <iframe title={file.fileName} srcDoc={html} sandbox="allow-scripts" className="h-full w-full bg-white" />;
+    return <iframe title={file.fileName} srcDoc={html} sandbox="allow-scripts" className="h-full w-full bg-card" />;
   }
   if (text !== null) {
     return <pre className="whitespace-pre-wrap p-4 text-xs">{text}</pre>;
   }
-  return <p className="p-4 text-sm text-zinc-500">Loading preview…</p>;
+  return <p className="p-4 text-sm text-muted-foreground">Loading preview…</p>;
 }
 
 export default function ReportEditorPanel({ title, spec, text, suggestions = [], nonce, onClose }: { title: string; spec: any; text?: string; suggestions?: string[]; nonce?: number; onClose: () => void }) {  // Builds the starting content once, and keeps a handle on the editor for export.
@@ -79,7 +79,7 @@ export default function ReportEditorPanel({ title, spec, text, suggestions = [],
     <div className="flex h-full flex-col">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b p-3">
         <span className="text-sm font-medium">Edit: {title}</span>
-        <button type="button" onClick={onClose} className="text-sm text-zinc-500 hover:text-zinc-900">
+        <button type="button" onClick={onClose} className="text-sm text-muted-foreground hover:text-foreground">
           Close
         </button>
       </div>
@@ -90,20 +90,20 @@ export default function ReportEditorPanel({ title, spec, text, suggestions = [],
             <button
               type="button"
               onClick={() => setView('edit')}
-              className={view === 'edit' ? 'font-medium text-zinc-900' : 'text-zinc-500'}
+              className={view === 'edit' ? 'font-medium text-foreground' : 'text-muted-foreground'}
             >
               Edit
             </button>
             <button
               type="button"
               onClick={() => setView('preview')}
-              className={view === 'preview' ? 'font-medium text-zinc-900' : 'text-zinc-500'}
+              className={view === 'preview' ? 'font-medium text-foreground' : 'text-muted-foreground'}
             >
               Preview
             </button>
             {view === 'preview' && (
               // Downloads the file being previewed
-              <a href={`/api/documents/${file.id}`} download={file.fileName} className="rounded-md border px-3 py-1 hover:bg-zinc-50">
+              <a href={`/api/documents/${file.id}`} download={file.fileName} className="rounded-md border px-3 py-1 hover:bg-muted">
                 Download
               </a>
             )}

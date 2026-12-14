@@ -57,7 +57,7 @@ export default function PresetBar({
           type="button"
           onClick={() => run(p.id, p.label)}
           disabled={loadingId !== null}
-          className="rounded-full border border-zinc-300 bg-white px-3 py-1.5 text-sm text-zinc-700 transition hover:bg-zinc-50 disabled:opacity-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
+          className="rounded-full border border-input bg-card px-3 py-1.5 text-sm text-foreground transition hover:bg-muted disabled:opacity-50"
         >
           {p.label}
         </button>

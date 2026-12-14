@@ -87,7 +87,7 @@ export default function EveAnalystChat({ toolbar, welcome }: { toolbar: ReactNod
                 </div>
             ))}
 
-            {busy && <p className="text-xs text-zinc-500">Working…</p>}
+            {busy && <p className="text-xs text-muted-foreground">Working…</p>}
             {error && <p className="text-xs text-red-600">Something went wrong. Please try again.</p>}
         </ChatShell>
     );

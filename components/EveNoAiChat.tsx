@@ -52,7 +52,7 @@ export default function EveNoAiChat({
             <div className="w-full space-y-4 p-4">
                 {messages.length === 0 && (
                     <div className="flex justify-start">
-                        <div className="max-w-[80%] rounded-2xl bg-zinc-100 px-4 py-2 text-zinc-900 dark:bg-zinc-800 dark:text-zinc-100">
+                        <div className="max-w-[80%] rounded-2xl bg-muted px-4 py-2 text-foreground">
                             {welcome}
                         </div>
                     </div>
@@ -66,8 +66,8 @@ export default function EveNoAiChat({
                                         key={i}
                                         className={
                                             m.role === "user"
-                                                ? "max-w-[80%] rounded-2xl bg-indigo-600 px-4 py-2 text-white"
-                                                : "max-w-[80%] rounded-2xl bg-zinc-100 px-4 py-2 text-zinc-900 dark:bg-zinc-800 dark:text-zinc-100"
+                                                ? "max-w-[80%] rounded-2xl bg-primary px-4 py-2 text-primary-foreground"
+                                                : "max-w-[80%] rounded-2xl bg-muted px-4 py-2 text-foreground"
                                         }
                                     >
                                         <p>{part.text}</p>
