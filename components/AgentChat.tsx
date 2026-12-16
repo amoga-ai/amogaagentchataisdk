@@ -13,6 +13,7 @@ import ReportFormats from "@/components/ReportFormats";
 import { specHasData } from "@/components/FormatButtons";
 import PresetBar from "@/components/PresetBar";
 import { ReportBlock } from "@/components/reports/ReportBlock";
+import AiUiCard from "@/components/AiUiCard";
 
 // Turns a report result from a dynamic-tool part or a data-report part into a spec, or null if the part isn't a report.
 function reportSpecOf(part: any): any | null {
@@ -45,6 +46,8 @@ export default function AgentChat({
     welcome,
     placeholder,
     presets = [],
+    api,
+    renderTool,
 }: {
     agentId: string;
     title: string;
@@ -53,9 +56,12 @@ export default function AgentChat({
     welcome: string;
     placeholder?: string;
     presets?: { id: string; label: string }[];
+    api?: string;
+    // AG-UI agents: draws a tool part with the agent's own cards (return null to hide it).
+    renderTool?: (part: any, ctx: { busy: boolean; send: (text: string) => void }) => ReactNode;
 }) {
     // Sends chat requests to this agent's proxy route.
-    const [transport] = useState(() => new DefaultChatTransport({ api: `/api/agents/${agentId}/chat` }));
+    const [transport] = useState(() => new DefaultChatTransport({ api: api ?? `/api/agents/${agentId}/chat` }));
     const { messages, sendMessage, setMessages, status, error } = useChat({ transport });
     const [input, setInput] = useState("");
     const [answers, setAnswers] = useState<Record<string, string>>({});
@@ -102,6 +108,11 @@ export default function AgentChat({
             {messages.map((m) => (
                 <div key={m.id} className="flex flex-col gap-3">
                     {m.parts.map((part, i) => {
+                        // Agent-specific cards (AG-UI agents): draw tool parts with the agent's own json-render specs.
+                        if (renderTool && part.type === "dynamic-tool") {
+                            const node = renderTool(part, { busy, send: (text) => sendMessage({ text }) });
+                            return node ? <div key={i} className="w-full">{node}</div> : null;
+                        }
                         // Chat text as a bubble.
                         if (part.type === "text") {
                             return (
@@ -133,6 +144,17 @@ export default function AgentChat({
                         // Workflow suggestions from the chat stream, shown as buttons under the reply
                         if (part.type === "data-suggestions") {
                             if (part.type === "data-suggestions") return null;
+                        }
+                        // AI UI mode: the agent's own card from render_ui.
+                        if (part.type === "data-ai-ui") {
+                            return (
+                                <AiUiCard
+                                    key={i}
+                                    spec={(part as any).data}
+                                    disabled={busy}
+                                    onSend={(text) => sendMessage({ text })}
+                                />
+                            );
                         }
                         // Approval request as buttons.
                         if (part.type === "data-approval") {

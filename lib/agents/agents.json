@@ -151,9 +151,22 @@
         "type": "agent",
         "status": "ready",
         "transport": "eve-template",
-        "url": "https://01jiwjal4vozlsdlsglruxyv.72.60.234.126.sslip.io",
+        "url": "http://localhost:2004",
         "model": "qwen/qwen3.6-flash",
         "welcome": "Hi, I'm the Eve flight booking agent. Ask me to find flights, for example: Find flights from SFO to LAX on 2026-12-20.",
-        "description": "Eve flight booking agent. Searches flights and books with your approval."
+        "description": "Eve flight booking agent. Searches flights and books with your approval.",
+        "ui": { "mode": "fixed" }
+    },
+    {
+        "id": "flight-agui",
+        "name": "Flight Booking (AG-UI)",
+        "type": "agent",
+        "status": "ready",
+        "transport": "ag-ui",
+        "url": "https://01jiwjal4vozlsdlsglruxyv.72.60.234.126.sslip.io",
+        "uiMode": "fixed",
+        "model": "qwen/qwen3.6-flash",
+        "welcome": "Hi, I'm the flight booking agent over AG-UI. Try: Find flights from SFO to LAX on 2026-12-20.",
+        "description": "Same flight agent, connected with the AG-UI protocol."
     }
 ]

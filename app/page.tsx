@@ -17,6 +17,7 @@ import WooAnalystAIChat from "@/components/WooAnalystAIChat";
 import WooApiLocalChat from "@/components/WooApiLocalChat";
 import WooEveButtonsChat from "@/components/WooEveButtonsChat";
 import BrainChat from "@/components/BrainChat";
+import { flightCard } from "@/components/agui/flight-cards";
 // Preset buttons, shown only on the Woo agents.
 const WOO_PRESETS = PRESETS.map(({ id, label }) => ({ id, label }));
 
@@ -44,6 +45,20 @@ export default function Page() {
     screen = <WooAnalystAIChat key={agent.id} toolbar={toolbar} title={agent.name} subtitle={agent.description} />;
   } else if (agent.id === "local-woo-analyst") {
     screen = <WooAnalystAIChat key={agent.id} toolbar={toolbar} title={agent.name} subtitle={agent.description} api="/api/agents/local-woo-analyst/chat" suggestApi="/api/agents/local-woo-analyst/suggest" model={localModel} />;
+  } else if (agent.transport === "ag-ui") {
+    screen = (
+      <AgentChat
+        key={agent.id}
+        agentId={agent.id}
+        api={`/api/agents/${agent.id}/agui`}
+        title={agent.name}
+        subtitle={agent.description}
+        toolbar={toolbar}
+        welcome={agent.welcome}
+        renderTool={agent.id === "flight-agui" ? flightCard : undefined}
+        placeholder="Type a message"
+      />
+    );
   } else if (agent.transport === "eve-template") {
     const isWoo = agent.id.startsWith("woo");
     screen = (
@@ -52,7 +67,7 @@ export default function Page() {
         agentId={agent.id}
         title={agent.name}
         subtitle={agent.description}
-        toolbar={toolbar}
+        toolbar={toolbar} 
         welcome={agent.welcome}
         placeholder={agent.id === "flight-booking" ? "Ask about flights" : "Ask a question about the store"}
         presets={isWoo ? WOO_PRESETS : []}

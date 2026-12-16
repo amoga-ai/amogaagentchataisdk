@@ -3,6 +3,7 @@
 import { defineRegistry } from "@json-render/react";
 import { catalog } from "./catalog";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Button as UiButton } from "@/components/ui/button";
 
 const gridCols: Record<number, string> = {
   2: "sm:grid-cols-2",
@@ -27,13 +28,9 @@ export const { registry } = defineRegistry(catalog, {
       <p className="text-sm text-muted-foreground">{props.content}</p>
     ),
     Button: ({ props, emit }) => (
-      <button
-        data-action-id={props.actionId}
-        onClick={() => emit("press")}
-        className="rounded-full border border-input px-4 py-2 text-sm hover:border-primary/50"
-      >
+      <UiButton data-action-id={props.actionId} onClick={() => emit("press")} className="rounded-full">
         {props.label}
-      </button>
+      </UiButton>
     ),
     MetricCard: ({ props }) => (
       <div className="flex h-full min-h-[140px] flex-col justify-between rounded-2xl border border-border bg-card p-6 shadow-sm">
