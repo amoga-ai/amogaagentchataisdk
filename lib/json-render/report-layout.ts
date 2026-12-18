@@ -82,9 +82,66 @@ export function reportSpec(tool: string, output: unknown) {
 }
 
 // Builds a spec from an AI SDK tool result, accepting tool names with or without the woocommerce__ prefix.
+const KNOWN_REPORTS = new Set(["get_sales_report", "get_orders_report", "get_products_report", "get_customers_report", "get_coupons_report"]);
+
+// "total_sales" → "Total sales"
+const label = (key: string) =>
+    key.replace(/([a-z0-9])([A-Z])/g, "$1 $2").replace(/[_-]+/g, " ").trim().toLowerCase().replace(/^\w/, (c) => c.toUpperCase());
+
+// One table cell: lists of simple values are joined, nested objects shown short.
+const cell = (v: unknown): string =>
+    v === null || v === undefined ? ""
+    : Array.isArray(v) ? (v.every((x) => typeof x !== "object") ? v.join(", ") : `${v.length} items`)
+    : typeof v === "object" ? JSON.stringify(v)
+    : String(v);
+
+// A table from a list of records (columns from the records' keys, at most 8).
+function tableOf(rows: Record<string, unknown>[], title = "") {
+    const cols = Array.from(new Set(rows.flatMap((r) => Object.keys(r)))).slice(0, 8);
+    return { type: "Table", props: { title, columns: cols.map(label), rows: rows.map((r) => cols.map((c) => cell(r[c]))) }, children: [] };
+}
+
+const isRecordList = (v: unknown): v is Record<string, unknown>[] =>
+    Array.isArray(v) && v.length > 0 && v.every((r) => r && typeof r === "object" && !Array.isArray(r));
+
+// Generic card for any agent's tool result: a list → table; an object → number tiles + a table per list inside it.
+export function genericSpec(toolName: string, output: unknown) {
+    const elements: Record<string, any> = {};
+    const children: string[] = [];
+    if (isRecordList(output)) {
+        elements.t = tableOf(output);
+        children.push("t");
+    } else if (output && typeof output === "object" && !Array.isArray(output)) {
+        const entries = Object.entries(output as Record<string, unknown>).filter(([k]) => k !== "ok");
+        const simple = entries.filter(([, v]) => v === null || typeof v !== "object");
+        if (simple.length) {
+            elements.kpis = { type: "Grid", props: { columns: 2 }, children: simple.map((_, i) => `k${i}`) };
+            simple.forEach(([k, v], i) => (elements[`k${i}`] = { type: "MetricCard", props: { label: label(k), value: cell(v) }, children: [] }));
+            children.push("kpis");
+        }
+        entries.forEach(([k, v], i) => {
+            if (isRecordList(v)) {
+                elements[`t${i}`] = tableOf(v, label(k));
+                children.push(`t${i}`);
+            }
+        });
+    } else if (output !== null && output !== undefined && output !== "") {
+        elements.text = { type: "Text", props: { content: cell(output) }, children: [] };
+        children.push("text");
+    }
+    if (!children.length) {
+        elements.none = { type: "Text", props: { content: "No data yet." }, children: [] };
+        children.push("none");
+    }
+    elements.card = { type: "Card", props: { title: label(toolName.replace(/^[a-z0-9]+__/i, "")) }, children };
+    return { root: "card", elements };
+}
+
+// Builds a spec from any AI SDK tool result: Woo report tools keep their layouts, everything else is generic.
 export function toolPartSpec(toolName: string, output: unknown) {
-    const tool = toolName.startsWith("woocommerce__") ? toolName : `woocommerce__${toolName}`;
-    return reportSpec(tool, reportRows(output));
+    const base = toolName.replace(/^(woocommerce|woo)__/, "");
+    if (KNOWN_REPORTS.has(base)) return reportSpec(`woocommerce__${base}`, reportRows(output));
+    return genericSpec(toolName, reportRows(output));
 }
 
 export function combineSpecs(specs: { elements: Record<string, any> }[], title: string) {

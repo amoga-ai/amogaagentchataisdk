@@ -25,7 +25,11 @@ export default function ApprovalCard({
       <p className="font-medium text-foreground">{data.prompt || "This query is expensive and needs your approval."}</p>
       {data.purpose && <p className="mt-1 text-foreground">{data.purpose}</p>}
       {answeredWith ? (
-        <p className="mt-3 text-xs text-muted-foreground">Answered: {answeredWith}</p>
+        <p className="mt-3 text-xs text-muted-foreground">
+          Answered: {data.options.find((o) => o.id === answeredWith)?.label ?? answeredWith}
+        </p>
+      ) : data.options.length === 0 ? (
+        <p className="mt-3 text-xs text-muted-foreground">Type your answer in the message box below.</p>
       ) : (
         <div className="mt-3 flex gap-2">
           {data.options.map((option) => (

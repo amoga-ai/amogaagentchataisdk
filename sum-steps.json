@@ -1,0 +1,1 @@
+{"model":"qwen3.8-4b-q4","messages":[{"role":"user","content":"Add these amounts one at a time, writing the running total after each line, then give the final total on its own line marked TOTAL: 699.90, 195.00, 195.00, 195.00, 195.00, 195.00, 195.00, 185.00, 174.00, 154.00"}],"max_tokens":400,"chat_template_kwargs":{"enable_thinking":false}}

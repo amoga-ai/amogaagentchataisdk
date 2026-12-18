@@ -8,16 +8,16 @@ import { reportSpec, toolPartSpec, combineSpecs } from "@/lib/json-render/report
 import { DefaultChatTransport } from "ai";
 import UserBar from "@/components/UserBar";
 import ChatShell, { Bubble, ChatInput } from "@/components/ChatShell";
-import { ReportCard } from "@/components/ArtifactProvider";
-import ReportFormats from "@/components/ReportFormats";
-import { specHasData } from "@/components/FormatButtons";
 import PresetBar from "@/components/PresetBar";
 import { ReportBlock } from "@/components/reports/ReportBlock";
 import AiUiCard from "@/components/AiUiCard";
 
 // Turns a report result from a dynamic-tool part or a data-report part into a spec, or null if the part isn't a report.
 function reportSpecOf(part: any): any | null {
-    if (part.type === "dynamic-tool" && part.state === "output-available") return toolPartSpec(part.toolName, part.output);
+    if (part.type === "dynamic-tool" && part.state === "output-available") {
+        if (/^eve_/.test(part.toolName) || part.toolName === "render_ui") return null;
+        return toolPartSpec(part.toolName, part.output);
+    }
     if (part.type === "data-report") return reportSpec(part.data.tool, part.data.output);
     return null;
 }
@@ -71,18 +71,39 @@ export default function AgentChat({
     const busy = status === "submitted" || status === "streaming";
 
     // Sends a typed question.
+    function openTextQuestion() {
+        const last = messages[messages.length - 1];
+        if (!last || last.role !== "assistant") return null;
+        const q = last.parts.find(
+            (p: any) => p.type === "data-approval" && (p.data?.input === "text" || !p.data?.options?.length),
+        ) as any;
+        if (!q || answers[`${last.id}:${q.data.requestId}`]) return null;
+        return { messageId: last.id, requestId: q.data.requestId as string };
+    }
+
+    // Sends a typed message, or the answer to an open typed question.
     function submit(e: FormEvent) {
         e.preventDefault();
-        if (!input.trim() || busy) return;
-        sendMessage({ text: input });
+        const text = input.trim();
+        if (!text || busy) return;
+        const open = openTextQuestion();
+        if (open) {
+            setAnswers((prev) => ({ ...prev, [`${open.messageId}:${open.requestId}`]: text }));
+            sendMessage({ text }, { body: { approval: { requestId: open.requestId, text } } });
+        } else {
+            sendMessage({ text });
+        }
         setInput("");
     }
 
-    // Sends an Approve or Cancel click as an approval answer.
-    function answer(requestId: string, optionId: string) {
-        setAnswers((prev) => ({ ...prev, [requestId]: optionId }));
+    function answer(requestId: string, optionId: string, messageId: string) {
+        setAnswers((prev) => ({ ...prev, [`${messageId}:${requestId}`]: optionId }));
+        const request = messages
+            .flatMap((m) => m.parts)
+            .find((p: any) => p.type === "data-approval" && p.data?.requestId === requestId) as any;
+        const label = request?.data?.options?.find((o: { id: string; label: string }) => o.id === optionId)?.label;
         sendMessage(
-            { text: optionId === "approve" ? "Approved" : "Cancelled" },
+            { text: label ?? (optionId === "approve" ? "Approved" : "Cancelled") },
             { body: { approval: { requestId, optionId } } },
         );
     }
@@ -136,8 +157,7 @@ export default function AgentChat({
                             const spec = combineSpecs(reports.map(reportSpecOf), "Store report");
                             return (
                                 <div key={i} className="flex w-full flex-col gap-2">
-                                    <ReportCard spec={spec} />
-                                    {specHasData(spec) && <ReportFormats spec={spec} />}
+                                    <ReportBlock spec={spec} />
                                 </div>
                             );
                         }
@@ -163,9 +183,9 @@ export default function AgentChat({
                                 <div key={i} className="w-full max-w-xl">
                                     <ApprovalCard
                                         data={data}
-                                        answeredWith={answers[data.requestId]}
-                                        disabled={busy || Boolean(answers[data.requestId])}
-                                        onAnswer={answer}
+                                        answeredWith={answers[`${m.id}:${data.requestId}`]}
+                                        disabled={busy || Boolean(answers[`${m.id}:${data.requestId}`])}
+                                        onAnswer={(requestId, optionId) => answer(requestId, optionId, m.id)}
                                     />
                                 </div>
                             );
