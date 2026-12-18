@@ -45,3 +45,4 @@ next-env.d.ts
 generated-documents/
 tmp-check/
 tmp-check-daily/
+!.env.example
