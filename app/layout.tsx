@@ -1,27 +1,23 @@
-// app/layout.tsx: Root layout. Loads the Bold Tech theme fonts (Roboto, Playfair Display, Fira Code) as CSS variables used by globals.css.
+// app/layout.tsx: Root layout. Loads the Bold Tech theme fonts (Roboto, Playfair Display, Fira Code) from local packages and sets the CSS variables used by globals.css.
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
-import { Roboto, Playfair_Display, Fira_Code } from "next/font/google";
+import "@fontsource/roboto/400.css";
+import "@fontsource/roboto/500.css";
+import "@fontsource/roboto/700.css";
+import "@fontsource/playfair-display/400.css";
+import "@fontsource/fira-code/400.css";
 import "./globals.css";
 
-const roboto = Roboto({
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-  variable: "--font-roboto",
-});
-
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  variable: "--font-playfair",
-});
-
-const firaCode = Fira_Code({
-  subsets: ["latin"],
-  variable: "--font-fira-code",
-});
+// Same variable names as before, so globals.css doesn't change.
+const fontVars = {
+  "--font-roboto": "'Roboto', ui-sans-serif, system-ui, sans-serif",
+  "--font-playfair": "'Playfair Display', ui-serif, Georgia, serif",
+  "--font-fira-code": "'Fira Code', ui-monospace, monospace",
+} as CSSProperties;
 
 export const metadata: Metadata = {
-  title: "Sales Analyst Chat",
-  description: "Sales Analyst chat",
+  title: "amoga agent chat (AI SDK)",
+  description: "AI SDK chat for amoga agents over AG-UI",
 };
 
 export default function RootLayout({
@@ -30,8 +26,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${roboto.variable} ${playfair.variable} ${firaCode.variable}`}>
-      <body className={`${roboto.className} antialiased`}>{children}</body>
+    <html lang="en" style={fontVars}>
+      <body className="antialiased" style={{ fontFamily: "var(--font-roboto)" }}>
+        {children}
+      </body>
     </html>
   );
 }

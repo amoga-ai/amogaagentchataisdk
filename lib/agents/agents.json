@@ -9,7 +9,8 @@
         "uiMode": "fixed",
         "model": "qwen/qwen3.6-flash",
         "welcome": "Hi, I'm the flight booking agent. Try: Find flights from SFO to LAX on 2026-12-20.",
-        "description": "Search, check and book flights. AI agent over AG-UI."
+        "description": "Search, check and book flights. AI agent over AG-UI.",
+        "presets": true
     },
     {
         "id": "woo-sales",
@@ -21,7 +22,8 @@
         "uiMode": "fixed",
         "model": null,
         "welcome": "Hi, I'm the Woo sales bot. Say hi to see the menu, or pick Daily sales.",
-        "description": "Daily sales summary and top orders. Fixed steps, no AI."
+        "description": "Daily sales summary and top orders. Fixed steps, no AI.",
+        "presets": true
     },
     {
         "id": "sales-analyst",
@@ -33,6 +35,7 @@
         "uiMode": "fixed",
         "model": "qwen/qwen3.6-flash",
         "welcome": "Hi, I'm the Woo sales analyst. Ask about sales, orders, products or customers, for example: How many orders are still processing?",
-        "description": "AI analyst for the WooCommerce store, using the Woo MCP server."
+        "description": "AI analyst for the WooCommerce store, using the Woo MCP server.",
+        "presets": true
     }
 ]

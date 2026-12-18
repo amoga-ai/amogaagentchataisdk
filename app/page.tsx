@@ -9,6 +9,7 @@ import ChatToolbar from "@/components/ChatToolbar";
 import AgentChat from "@/components/AgentChat";
 import { ArtifactProvider } from "@/components/ArtifactProvider";
 import { flightCard } from "@/components/agui/flight-cards";
+// import { PRESETS } from "@/lib/presets/presets";
 
 export default function Page() {
   const list = agents as Agent[];
@@ -30,6 +31,7 @@ export default function Page() {
         subtitle={agent.description}
         toolbar={toolbar}
         welcome={agent.welcome}
+        // presets={(agent as { presets?: boolean }).presets ? PRESETS.map(({ id, label }) => ({ id, label })) : []}
         renderTool={agent.id === "flight-agui" ? flightCard : undefined}
         placeholder="Type a message"
       />

@@ -1,36 +1,26 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# amogaagentchataisdk
 
-## Getting Started
+AI SDK chat (AI SDK 7.1, Next.js) for amoga agents. Every agent talks AG-UI to its Eve agent; results show as json-render cards that open in an editor panel.
 
-First, run the development server:
+## Agents
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Listed in `lib/agents/agents.json`, all with `"transport": "ag-ui"`:
+- Flight Booking (AI), Woo Sales (bot), Woo Sales Analyst (AI)
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Each agent's login comes from env: `<AGENT_ID>_USER` and `<AGENT_ID>_PASSWORD` (for example `WOO_SALES_USER`).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+To add an agent: add an entry to `agents.json` and its two env values. Its results get the generic card UI automatically.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## How it works
 
-## Learn More
+- `app/page.tsx`: agent picker + chat
+- `components/AgentChat.tsx`: messages, questions (buttons or typed answers), tool results as cards
+- `app/api/agents/[id]/agui`: AG-UI bridge (agent events → AI SDK stream)
+- `lib/json-render/report-layout.ts`: generic card layout for any tool result
+- `components/agui/flight-cards.tsx`: flight's own cards (Book buttons)
 
-To learn more about Next.js, take a look at the following resources:
+## Run
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+    pnpm install
+    cp .env.example .env.local   # fill in the values
+    pnpm dev
